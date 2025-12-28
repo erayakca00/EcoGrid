@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package ecogrid;
+
+// The service definition
+service MeterService {
+  // A client-to-server streaming RPC.
+  // The meter sends a stream of readings, server returns a summary status.
+  rpc StreamReadings (stream MeterReading) returns (ServerStatus) {}
+}
+
+// The request message (What the IoT Meter sends)
+message MeterReading {
+  string asset_id = 1;      // UUID of the solar panel/inverter
+  double value_kwh = 2;     // The energy production value
+  string timestamp = 3;     // ISO timestamp
+  double voltage = 4;       // Grid health metric
+}
+
+// The response message (What Node.js sends back)
+message ServerStatus {
+  bool success = 1;
+  string message = 2;
+  int32 readings_processed = 3;
+}

@@ -1,0 +1,13 @@
+{
+  "user_profile": {
+    "id": "uuid-string-format",
+    "full_name": "String (e.g., John Doe)",
+    "role": "String ('PROSUMER' | 'GRID_MANAGER')",
+    "wallet_balance": "Decimal (e.g., 150.50)",
+    "created_at": "ISO-8601 Date String",
+    "contact_info": {
+      "email": "String (masked in public API)",
+      "address_zip": "String"
+    }
+  }
+}

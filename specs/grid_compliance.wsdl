@@ -1,0 +1,44 @@
+<definitions name="NationalGridService"
+             targetNamespace="http://www.examples.com/wsdl/NationalGridService.wsdl"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://www.examples.com/wsdl/NationalGridService.wsdl"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <message name="SubmitDailyReportRequest">
+        <part name="reportDate" type="xsd:string"/>
+        <part name="totalGeneration" type="xsd:string"/>
+        <part name="gridStatus" type="xsd:string"/>
+    </message>
+
+    <message name="SubmitDailyReportResponse">
+        <part name="ackStatus" type="xsd:string"/>
+        <part name="message" type="xsd:string"/>
+    </message>
+
+    <portType name="NationalGridPort">
+        <operation name="SubmitDailyReport">
+            <input message="tns:SubmitDailyReportRequest"/>
+            <output message="tns:SubmitDailyReportResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="NationalGridBinding" type="tns:NationalGridPort">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="SubmitDailyReport">
+            <soap:operation soapAction="SubmitDailyReport"/>
+            <input>
+                <soap:body use="encoded" namespace="urn:xmethods-delayed-quotes" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="urn:xmethods-delayed-quotes" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="NationalGridService">
+        <port name="NationalGridPort" binding="tns:NationalGridBinding">
+            <soap:address location="http://localhost:8000/wsdl"/>
+        </port>
+    </service>
+</definitions>
